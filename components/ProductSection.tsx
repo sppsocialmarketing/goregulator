@@ -1,5 +1,5 @@
 import { ProductGrid } from './ProductGrid';
-import { getProductImages } from '@/lib/site';
+import { getProductImages } from '@/lib/products';
 
 export function ProductSection({ folder, title, text }: { folder: string; title: string; text: string }) {
   const images = getProductImages(folder);

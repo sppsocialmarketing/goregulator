@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import type { ProductImage } from '@/lib/site';
+import type { ProductImage } from '@/lib/products';
 
 export function ProductGrid({ images, label }: { images: ProductImage[]; label: string }) {
   if (images.length === 0) {
