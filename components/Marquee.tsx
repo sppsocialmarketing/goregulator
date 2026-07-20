@@ -1,0 +1,1 @@
+export function Marquee({ items }: { items: string[] }) { const content = items.join(' ✦ '); return <div className="marquee" aria-label={content}><div aria-hidden="true"><span>{content} ✦ </span><span>{content} ✦ </span></div></div>; }

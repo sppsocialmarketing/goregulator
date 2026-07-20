@@ -1,29 +1,26 @@
-import Image from 'next/image';
-import type { ProductImage } from '@/lib/products';
+'use client';
 
-export function ProductGrid({ images, label }: { images: ProductImage[]; label: string }) {
-  if (images.length === 0) {
-    return (
-      <div className="emptyGrid">
-        <p className="eyebrow">Image folder ready</p>
-        <h3>No {label} artwork uploaded yet.</h3>
-        <p>
-          Add 1:1 product photos to <code>public/products/{label}</code>. They will appear here after deploy.
-        </p>
-      </div>
-    );
-  }
+import { useState } from 'react';
+import type { Product } from '@/lib/products';
 
+function ProductCard({ product, index }: { product: Product; index: number }) {
+  const [failed, setFailed] = useState(false);
   return (
-    <div className="productGrid">
-      {images.map((image) => (
-        <article className="productCard" key={image.src}>
-          <div className="productImageWrap">
-            <Image src={image.src} alt={image.name} fill sizes="(max-width: 768px) 100vw, 33vw" />
-          </div>
-          <h3>{image.name}</h3>
-        </article>
-      ))}
-    </div>
+    <article className="productCard">
+      <div className="productVisual">
+        <span className="productNumber">{String(index + 1).padStart(2, '0')}</span>
+        {failed ? (
+          <div className="imageFallback"><span>R//</span><strong>Artwork coming soon</strong></div>
+        ) : (
+          <img src={product.image} alt={product.alt} onError={() => setFailed(true)} />
+        )}
+      </div>
+      <div className="productMeta"><p>{product.collection.replace('-', ' ')}</p><h3>{product.name}</h3></div>
+    </article>
   );
+}
+
+export function ProductGrid({ products, emptyTitle = 'Artwork dropping soon', emptyBody = 'Check back for the next Regulator release.' }: { products: Product[]; emptyTitle?: string; emptyBody?: string }) {
+  if (!products.length) return <div className="emptyState"><span>R//</span><h3>{emptyTitle}</h3><p>{emptyBody}</p></div>;
+  return <div className="productGrid">{products.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}</div>;
 }

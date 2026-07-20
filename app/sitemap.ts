@@ -1,8 +1,8 @@
 import type { MetadataRoute } from 'next';
-import { navItems, site } from '@/lib/site';
+import { navigation, site } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return navItems.map((item) => ({
+  return navigation.map((item) => ({
     url: `${site.url}${item.href === '/' ? '' : item.href}`,
     lastModified: new Date(),
     changeFrequency: item.href === '/' ? 'weekly' : 'monthly',

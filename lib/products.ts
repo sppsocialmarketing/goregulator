@@ -1,31 +1,49 @@
-import fs from 'fs';
-import path from 'path';
+export type ProductCollectionId = 'classic' | 'inspired' | 'live-resin' | 'disposables' | 'concentrates';
 
-export type ProductImage = {
-  src: string;
+export type Product = {
+  id: string;
   name: string;
+  collection: ProductCollectionId;
+  image: string;
+  alt: string;
+  description?: string;
 };
 
-const allowedExtensions = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif']);
+export type ProductCollection = {
+  id: ProductCollectionId;
+  name: string;
+  eyebrow: string;
+  description: string;
+};
 
-export function getProductImages(folder: string): ProductImage[] {
-  const dir = path.join(process.cwd(), 'public', 'products', folder);
+export const collections: ProductCollection[] = [
+  { id: 'classic', name: 'Classic Collection', eyebrow: 'The originals', description: 'Straightforward favorites. No filler, no fuss.' },
+  { id: 'inspired', name: 'Inspired Collection', eyebrow: 'Flavor turned up', description: 'Loud profiles and artwork built to stand out.' },
+  { id: 'live-resin', name: 'Live Resin', eyebrow: 'Fresh by nature', description: 'Full-spectrum flavor from plant to pull.' },
+  { id: 'disposables', name: 'Disposables', eyebrow: 'Grab. Go. Regulate.', description: 'Big flavor in a pocket-ready format.' },
+  { id: 'concentrates', name: 'Concentrates', eyebrow: 'Dial it in', description: 'Clean, potent concentrates at a price that makes sense.' }
+];
 
-  try {
-    if (!fs.existsSync(dir)) return [];
+const inspired = ['Banana OG', 'Captain Krunch', 'Cherry Koffee', 'Guava Gelato', 'Purple Cheesecake', 'Purple Pineapple', 'strawberry tangie', 'Tropical Haze', 'White Runtz'];
+const disposables = ['Blue Razz', 'Grape Slurpeez', 'Peach Ringz', 'Pink Lemonade', 'Rainbow Belts', 'Strawberry Burst'];
 
-    return fs
-      .readdirSync(dir)
-      .filter((file) => allowedExtensions.has(path.extname(file).toLowerCase()))
-      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-      .map((file) => ({
-        src: `/products/${folder}/${file}`,
-        name: file
-          .replace(/\.[^/.]+$/, '')
-          .replace(/[-_]/g, ' ')
-          .replace(/\b\w/g, (char) => char.toUpperCase())
-      }));
-  } catch {
-    return [];
-  }
+const createProduct = (name: string, collection: ProductCollectionId): Product => ({
+  id: `${collection}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+  name: name.replace(/^strawberry/, 'Strawberry'),
+  collection,
+  image: `/products/${collection}/${name}.png`,
+  alt: `${name} Regulator ${collection.replace('-', ' ')} package artwork`
+});
+
+export const products: Product[] = [
+  ...inspired.map((name) => createProduct(name, 'inspired')),
+  ...disposables.map((name) => createProduct(name, 'disposables'))
+];
+
+export function getProductsByCollection(id: ProductCollectionId) {
+  return products.filter((product) => product.collection === id);
+}
+
+export function getCollection(id: ProductCollectionId) {
+  return collections.find((collection) => collection.id === id)!;
 }

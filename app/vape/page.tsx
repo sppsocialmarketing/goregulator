@@ -1,32 +1,7 @@
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/PageHero';
 import { ProductSection } from '@/components/ProductSection';
-import { createMetadata } from '@/lib/metadata';
+import { getCollection, getProductsByCollection } from '@/lib/products';
 
-export const metadata: Metadata = createMetadata({
-  title: 'Vape',
-  description: 'Explore Regulator Classic Collection and Inspired Collection vape artwork.',
-  path: '/vape'
-});
-
-export default function VapePage() {
-  return (
-    <>
-      <PageHero
-        eyebrow="Vape"
-        title="Classic Collection and Inspired Collection"
-        text="Upload square product artwork into the Classic and Inspired folders and this page will populate automatically."
-      />
-      <ProductSection
-        folder="classic"
-        title="Classic Collection"
-        text="Use file names like Classic-01.png, Classic-02.png, and Classic-03.png."
-      />
-      <ProductSection
-        folder="inspired"
-        title="Inspired Collection"
-        text="Use file names like Inspired-01.png, Inspired-02.png, and Inspired-03.png."
-      />
-    </>
-  );
-}
+export const metadata: Metadata = { title: 'Vape Collections', description: 'Explore Regulator Classic and Inspired vape collections.' };
+export default function VapePage() { const classic = getCollection('classic'); const inspired = getCollection('inspired'); return <><PageHero eyebrow="Classic // Inspired" title="VAPE WITHOUT THE VELVET ROPE." body="Reliable hardware. Loud flavor. Two collections built for however you regulate." accent="acid" /><ProductSection id="classic" eyebrow={classic.eyebrow} title={classic.name} body={classic.description} products={getProductsByCollection('classic')} /><ProductSection id="inspired" eyebrow={inspired.eyebrow} title={inspired.name} body={inspired.description} products={getProductsByCollection('inspired')} /></>; }

@@ -1,50 +1,30 @@
-# Regulator Next.js Website
+# Regulator
 
-A multipage Next.js website for Regulator, ready for GitHub and Vercel.
+A bold, editorial-streetwear website for Regulator, a Washington State cannabis brand. Built with Next.js for GitHub and Vercel.
 
-## Included pages
+## Local development
 
-- Home
-- Vape
-  - Classic Collection
-  - Inspired Collection
-- Concentrates
-- Live Resin
-- Disposables
-- Store Finder
-- Sitemap and robots routes
-- 21+ age gate
+Requirements: Node.js 22–24 and npm 10 or newer.
 
-
-## Logo
-
-Place your official Regulator logo here:
-
-```txt
-public/brand/regulator-logo.svg
+```bash
+npm install
+npm run dev
 ```
 
-The site already includes a placeholder SVG at that path so the header and footer render immediately. Replace it with your real SVG using the same file name.
+Open `http://localhost:3000`. Before pushing changes, run:
 
-If your logo is a PNG instead, upload it here:
-
-```txt
-public/brand/regulator-logo.png
+```bash
+npm test
+npm run build
 ```
 
-Then update this line in `lib/site.ts`:
+## Add product artwork
 
-```ts
-logoPath: '/brand/regulator-logo.png'
-```
+Use square 1:1 PNG, JPG, or WebP images. Keep artwork optimized for the web, ideally under 1 MB.
 
-Use SVG when possible. It will stay crisp on signs, retina screens, and giant hero sections without getting crunchy.
+Upload each image into the matching folder:
 
-## Product image uploads
-
-Upload square 1:1 product artwork into these folders:
-
-```txt
+```text
 public/products/classic/Classic-01.png
 public/products/inspired/Inspired-01.png
 public/products/live-resin/Live Resin-01.png
@@ -52,55 +32,41 @@ public/products/disposables/Disposables-01.png
 public/products/concentrates/Concentrates-01.png
 ```
 
-The galleries read the folder contents during the Next.js build and automatically display supported image files:
+Then add an entry to the `products` manifest in `lib/products.ts`. The manifest controls the displayed name, collection, image path, alt text, and ordering. Vercel cannot discover newly uploaded public files at runtime, so both steps are required.
 
-- `.png`
-- `.jpg`
-- `.jpeg`
-- `.webp`
-- `.avif`
-
-After uploading new product images, commit and redeploy on Vercel.
-
-## Store finder
-
-Edit store data in:
-
-```txt
-lib/site.ts
-```
-
-Look for the `stores` array. Add or remove locations there.
-
-## Domain setup
-
-Update the production URL in:
-
-```txt
-lib/site.ts
-```
-
-Change:
+Example:
 
 ```ts
-url: 'https://goregulator.com'
+{
+  id: 'classic-01',
+  name: 'Classic 01',
+  collection: 'classic',
+  image: '/products/classic/Classic-01.png',
+  alt: 'Classic 01 Regulator vape package artwork'
+}
 ```
 
-Then Vercel will use that for metadata, sitemap, robots, and canonical URLs.
+The Inspired and Disposables artwork supplied with the project is already registered.
 
-## Run locally
+## Edit store listings
 
-```bash
-npm install
-npm run dev
-```
+Retailer records live in `lib/stores.ts`. Set `status` to `verified` only after confirming that the retailer carries Regulator. Records marked `demo` are visibly labeled “Directory example” and are never presented as confirmed stockists.
 
-Open `http://localhost:3000`.
+## Deploy with GitHub and Vercel
 
-## Deploy on Vercel
+1. Push this repository to GitHub.
+2. In Vercel, choose **Add New → Project** and import the GitHub repository.
+3. Keep the detected Next.js framework settings and run the deployment.
+4. Add your production domain in Vercel, then update `site.url` in `lib/site.ts` if it differs from `https://goregulator.com`.
 
-1. Push this folder to GitHub.
-2. Import the repo into Vercel.
-3. Keep the default Next.js settings.
-4. Add your domain.
-5. Redeploy after adding product images.
+The site does not require environment variables, a database, or API keys.
+
+## Content map
+
+- `app/` — routes, SEO metadata, sitemap, and global layout
+- `components/` — reusable interface sections and interactive controls
+- `lib/products.ts` — product artwork manifest
+- `lib/stores.ts` — searchable Washington retailer records
+- `lib/site.ts` — navigation and canonical website details
+- `public/products/` — square product artwork
+- `tests/` — component and content-contract tests

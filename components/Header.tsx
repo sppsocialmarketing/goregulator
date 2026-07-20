@@ -1,18 +1,13 @@
+'use client';
+
 import Link from 'next/link';
-import { navItems } from '@/lib/site';
-import { SiteLogo } from '@/components/SiteLogo';
+import { usePathname } from 'next/navigation';
+import { useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { navigation } from '@/lib/site';
 
 export function Header() {
-  return (
-    <header className="siteHeader">
-      <Link href="/" className="brand" aria-label="Regulator home">
-        <SiteLogo showText />
-      </Link>
-      <nav className="mainNav" aria-label="Main navigation">
-        {navItems.map((item) => (
-          <Link key={item.href} href={item.href}>{item.label}</Link>
-        ))}
-      </nav>
-    </header>
-  );
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  return <header className="header"><Link className="wordmark" href="/" onClick={() => setOpen(false)}><span>R//</span> REGULATOR</Link><button className="menuButton" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button><nav className={open ? 'nav navOpen' : 'nav'} aria-label="Main navigation">{navigation.slice(1).map((item) => <Link key={item.href} className={pathname === item.href ? 'active' : ''} href={item.href} onClick={() => setOpen(false)}>{item.label}</Link>)}</nav><Link className="headerCta" href="/stores">Find stores ↗</Link></header>;
 }

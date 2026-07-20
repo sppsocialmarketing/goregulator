@@ -1,65 +1,24 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { stores } from '@/lib/site';
+import { Search, MapPin } from 'lucide-react';
+import type { Retailer } from '@/lib/stores';
 
-const productTypes = ['All', 'Vape', 'Concentrates', 'Live Resin', 'Disposables'];
-
-export function StoreFinder() {
+export function StoreFinder({ retailers }: { retailers: Retailer[] }) {
   const [query, setQuery] = useState('');
-  const [product, setProduct] = useState('All');
+  const [city, setCity] = useState('All');
+  const cities = useMemo(() => [...new Set(retailers.map((store) => store.city))].sort(), [retailers]);
+  const filtered = retailers.filter((store) => {
+    const search = query.trim().toLocaleLowerCase();
+    return (city === 'All' || store.city === city) && `${store.name} ${store.address} ${store.city}`.toLocaleLowerCase().includes(search);
+  });
+  const reset = () => { setQuery(''); setCity('All'); };
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-
-    return stores.filter((store) => {
-      const matchesProduct = product === 'All' || store.products.includes(product);
-      const matchesQuery =
-        !q ||
-        store.name.toLowerCase().includes(q) ||
-        store.city.toLowerCase().includes(q) ||
-        store.region.toLowerCase().includes(q) ||
-        store.address.toLowerCase().includes(q);
-
-      return matchesProduct && matchesQuery;
-    });
-  }, [query, product]);
-
-  return (
-    <section className="section storeFinder" id="store-finder">
-      <div className="sectionHeader">
-        <p className="eyebrow">Store finder</p>
-        <h2>Find Regulator near you</h2>
-        <p>Search by city, region, store name, or product type.</p>
-      </div>
-
-      <div className="finderControls">
-        <input
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search Seattle, Tacoma, Cle Elum..."
-          aria-label="Search stores"
-        />
-        <select value={product} onChange={(event) => setProduct(event.target.value)} aria-label="Filter by product">
-          {productTypes.map((type) => (
-            <option key={type} value={type}>{type}</option>
-          ))}
-        </select>
-      </div>
-
-      <div className="storeGrid">
-        {filtered.map((store) => (
-          <article className="storeCard" key={`${store.name}-${store.city}`}>
-            <p className="tag">{store.region}</p>
-            <h3>{store.name}</h3>
-            <p>{store.address}</p>
-            {store.phone ? <p>{store.phone}</p> : null}
-            <div className="chips">
-              {store.products.map((item) => <span key={item}>{item}</span>)}
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
+  return <section className="storeFinder" aria-labelledby="store-finder-title">
+    <div className="finderIntro"><p className="eyebrow">Washington State</p><h2 id="store-finder-title">Find your local drop.</h2><p>Search the directory by retailer, city, or address. Listings marked as examples are not confirmed stockists.</p></div>
+    <label className="searchField"><Search aria-hidden="true" /><span className="srOnly">Search stores</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search stores or cities" /></label>
+    <div className="cityFilters" aria-label="Filter by city">{['All', ...cities].map((item) => <button key={item} aria-pressed={city === item} onClick={() => setCity(item)}>{item}</button>)}</div>
+    <p className="resultCount">{filtered.length} {filtered.length === 1 ? 'location' : 'locations'}</p>
+    {filtered.length ? <div className="storeGrid">{filtered.map((store) => <article className="storeCard" key={store.id}><MapPin aria-hidden="true" /><div><p className="storeStatus">{store.status === 'demo' ? 'Directory example' : 'Verified retailer'}</p><h3>{store.name}</h3><p>{store.address}<br />{store.city}, WA</p></div></article>)}</div> : <div className="emptyState"><h3>No matches in this drop.</h3><p>Try another city or clear your search.</p><button className="button buttonInk" onClick={reset}>Clear filters</button></div>}
+  </section>;
 }

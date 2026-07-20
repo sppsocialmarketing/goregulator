@@ -1,27 +1,6 @@
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/PageHero';
 import { ProductSection } from '@/components/ProductSection';
-import { createMetadata } from '@/lib/metadata';
-
-export const metadata: Metadata = createMetadata({
-  title: 'Concentrates',
-  description: 'Explore Regulator concentrates with clean product artwork galleries.',
-  path: '/concentrates'
-});
-
-export default function ConcentratesPage() {
-  return (
-    <>
-      <PageHero
-        eyebrow="Concentrates"
-        title="High-value concentrates with clean, compliant presentation."
-        text="Add 1:1 artwork to the concentrates folder and the gallery builds itself on deploy."
-      />
-      <ProductSection
-        folder="concentrates"
-        title="Concentrates"
-        text="Use file names like Concentrates-01.png, Concentrates-02.png, and Concentrates-03.png."
-      />
-    </>
-  );
-}
+import { getCollection, getProductsByCollection } from '@/lib/products';
+export const metadata: Metadata = { title: 'Concentrates', description: 'Explore Regulator cannabis concentrates in Washington.' };
+export default function ConcentratesPage() { const item = getCollection('concentrates'); return <><PageHero eyebrow="High impact // fair price" title="GET TO THE POINT." body="Clean concentrates with the potency you want and none of the premium-price theater." accent="orange" /><ProductSection id="concentrates" eyebrow={item.eyebrow} title={item.name} body={item.description} products={getProductsByCollection('concentrates')} /></>; }
