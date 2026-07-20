@@ -4,7 +4,7 @@ export const site = {
   name: 'Regulator',
   url: 'https://goregulator.com',
   description: 'Washington cannabis vapes and concentrates. Big flavor, clean product, fair price.',
-  discordUrl: '#community'
+  discordUrl: 'https://discord.gg/regulator'
 };
 
 export const navigation: NavItem[] = [

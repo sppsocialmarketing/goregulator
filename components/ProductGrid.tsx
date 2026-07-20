@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import type { Product } from '@/lib/products';
 
 function ProductCard({ product, index }: { product: Product; index: number }) {
@@ -12,7 +13,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
         {failed ? (
           <div className="imageFallback"><span>R//</span><strong>Artwork coming soon</strong></div>
         ) : (
-          <img src={product.image} alt={product.alt} onError={() => setFailed(true)} />
+          <Image src={product.image} alt={product.alt} fill sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" loading="lazy" onError={() => setFailed(true)} />
         )}
       </div>
       <div className="productMeta"><p>{product.collection.replace('-', ' ')}</p><h3>{product.name}</h3></div>

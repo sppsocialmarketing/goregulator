@@ -18,4 +18,18 @@ describe('AgeGate', () => {
     await user.click(await screen.findByRole('button', { name: /^no/i }));
     expect(screen.getByText(/access denied/i)).toBeInTheDocument();
   });
+
+  it('isolates the site shell and traps keyboard focus', async () => {
+    const user = userEvent.setup();
+    render(<><AgeGate /><div id="site-shell"><a href="/vape">Background link</a></div></>);
+    const shell = document.getElementById('site-shell')!;
+    const yes = await screen.findByRole('button', { name: /^yes/i });
+    expect(shell).toHaveAttribute('inert');
+    const no = screen.getByRole('button', { name: /^no/i });
+    no.focus();
+    await user.tab();
+    expect(yes).toHaveFocus();
+    await user.click(no);
+    expect(shell).toHaveAttribute('inert');
+  });
 });

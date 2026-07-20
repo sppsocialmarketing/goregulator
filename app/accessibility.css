@@ -1,0 +1,22 @@
+.button:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--paper);
+}
+
+.header {
+  transition: height 0.2s, box-shadow 0.2s;
+}
+
+.headerCompact {
+  height: 62px;
+  box-shadow: 0 5px 0 rgba(17, 16, 14, 0.12);
+}
+
+@media (max-width: 900px) {
+  .headerCompact { height: 58px; }
+  .headerCompact .nav { top: 58px; }
+}
