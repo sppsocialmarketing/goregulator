@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
 const storageKey = 'regulator-age-confirmed';
@@ -47,17 +48,17 @@ export function AgeGate() {
 
   return (
     <div ref={dialogRef} className="ageGate" role="dialog" aria-modal="true" aria-labelledby="age-title" onKeyDown={trapFocus}>
-      <div className="ageNoise" />
+
       <section className="agePanel">
-        <p className="sticker">WA · ADULT USE ONLY</p>
-        <p className="ageBrand">REGULATOR®</p>
+
+        <Image className="showroom-logo" src="/brand/regulator-logo.svg" width={152} height={108} alt="Regulator" />
         {state === 'question' ? (
           <>
             <h1 id="age-title" ref={headingRef} tabIndex={-1}>Are you 21 or older?</h1>
             <p>You must be of legal age to enter. Keep it responsible.</p>
             <div className="ageActions">
-              <button className="button buttonAcid" onClick={approve}>Yes, enter</button>
-              <button className="button buttonGhost" onClick={() => setState('denied')}>No, exit</button>
+              <button onClick={approve}>Yes, enter</button>
+              <button onClick={() => setState('denied')}>No, exit</button>
             </div>
           </>
         ) : (
