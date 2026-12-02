@@ -23,6 +23,7 @@ function Package({ strain, collectionId, index, active, position }: {
   active: boolean;
   position: MotionValue<number>;
 }) {
+  const isSugarWax = collectionId === 'sugar-wax';
   const transform = useTransform(position, (value) => {
     const offset = clamp(index - value, -4, 4);
     const distance = Math.abs(offset);
@@ -35,12 +36,12 @@ function Package({ strain, collectionId, index, active, position }: {
   });
 
   return (
-    <motion.div className="package" style={{ transform, opacity }} aria-hidden={!active}>
+    <motion.div className={isSugarWax ? 'package package-wax' : 'package'} style={{ transform, opacity }} aria-hidden={!active}>
       <Image
         src={`/showroom/${collectionId}/${strain.id}.webp`}
-        alt={`Regulator ${collections[collectionId].name} ${strain.name} vape packaging`}
+        alt={`Regulator ${collections[collectionId].name} ${strain.name} ${isSugarWax ? 'packaging' : 'vape packaging'}`}
         fill
-        sizes="(max-width: 540px) 58vw, 320px"
+        sizes={isSugarWax ? '(max-width: 540px) 73vw, 395px' : '(max-width: 540px) 58vw, 320px'}
         loading="eager"
         fetchPriority={index === 0 ? 'high' : 'auto'}
         draggable={false}
@@ -158,7 +159,7 @@ function Gallery({ collectionId, reduced }: { collectionId: CollectionId; reduce
             <button className="gallery-arrow previous" type="button" onClick={() => goTo(currentIndex.current - 1)} disabled={index === 0} aria-label="Previous product"><ChevronLeft size={19} strokeWidth={1.5} /></button>
             <div className="strain-details text-center" aria-live="polite" aria-atomic="true">
               <h1>{strain.name}</h1>
-              <p>{strain.classification}</p>
+              {strain.classification && <p>{strain.classification}</p>}
             </div>
             <button className="gallery-arrow next" type="button" onClick={() => goTo(currentIndex.current + 1)} disabled={index === last} aria-label="Next product"><ChevronRight size={19} strokeWidth={1.5} /></button>
             <p className="position text-center" aria-label={`Product ${index + 1} of ${strains.length}`}>{count(index + 1)} <span>/</span> {count(strains.length)}</p>

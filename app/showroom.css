@@ -140,6 +140,10 @@ body:has(.showroom) {
   user-select: none;
 }
 
+.package-wax {
+  aspect-ratio: 0.79;
+}
+
 .gallery-footer {
   width: min(100%, 640px);
   margin-inline: auto;

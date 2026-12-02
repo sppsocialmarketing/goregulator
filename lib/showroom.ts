@@ -1,7 +1,7 @@
 export type Strain = {
   id: string;
   name: string;
-  classification: 'Sativa' | 'Indica' | 'Hybrid';
+  classification?: 'Sativa' | 'Indica' | 'Hybrid';
 };
 
 export type CollectionId = 'classic' | 'inspired' | 'limited-edition' | 'sugar-wax';
@@ -56,7 +56,60 @@ export const collections: Record<CollectionId, { name: string; description?: str
     ],
   },
   'limited-edition': { name: 'Limited Edition', strains: [] },
-  'sugar-wax': { name: 'Sugar Wax', strains: [] },
+  'sugar-wax': {
+    name: 'Sugar Wax',
+    strains: [
+      // Include classification only where the label prints it explicitly.
+      { id: 'affogato', name: 'Affogato' },
+      { id: 'afghan-kush', name: 'Afghan Kush' },
+      { id: 'ak-47', name: 'AK-47' },
+      { id: 'alien-contraband', name: 'Alien Contraband' },
+      { id: 'animal-cookie-sundae', name: 'Animal Cookie Sundae' },
+      { id: 'apple-sundae', name: 'Apple Sundae' },
+      { id: 'ben-and-garys', name: 'Ben and Gary’s' },
+      { id: 'blackberry-kush', name: 'Blackberry Kush' },
+      { id: 'blue-diesel', name: 'Blue Diesel', classification: 'Hybrid' },
+      { id: 'blue-dream', name: 'Blue Dream' },
+      { id: 'blueberry-space-cake', name: 'Blueberry Space Cake' },
+      { id: 'bubba-kush', name: 'Bubba Kush' },
+      { id: 'candyland', name: 'Candyland' },
+      { id: 'clementine', name: 'Clementine' },
+      { id: 'cookie-monster', name: 'Cookie Monster' },
+      { id: 'dutch-treat', name: 'Dutch Treat' },
+      { id: 'gelato-runtz', name: 'Gelato Runtz' },
+      { id: 'golden-ticket', name: 'Golden Ticket' },
+      { id: 'granddaddy-purple', name: 'Granddaddy Purple' },
+      { id: 'guava-wookie', name: 'Guava Wookie' },
+      { id: 'hindu-kush', name: 'Hindu Kush' },
+      { id: 'jokerz', name: 'Jokerz' },
+      { id: 'jungle-cake', name: 'Jungle Cake' },
+      { id: 'kandyland', name: 'Kandyland', classification: 'Sativa' },
+      { id: 'lavender-haze', name: 'Lavender Haze' },
+      { id: 'lemon-haze', name: 'Lemon Haze', classification: 'Sativa' },
+      { id: 'northern-lights', name: 'Northern Lights' },
+      { id: 'og-kush', name: 'OG Kush' },
+      { id: 'og-melon', name: 'OG Melon', classification: 'Hybrid' },
+      { id: 'orange-faygo', name: 'Orange Faygo', classification: 'Hybrid' },
+      { id: 'orange-fruit-snax', name: 'Orange Fruit Snax' },
+      { id: 'papaya-gelato', name: 'Papaya Gelato' },
+      { id: 'peach-ringz', name: 'Peach Ringz' },
+      { id: 'platinum-og', name: 'Platinum OG' },
+      { id: 'rainbow-runtz', name: 'Rainbow Runtz' },
+      { id: 'runtz', name: 'Runtz' },
+      { id: 'sensi-skunk', name: 'Sensi Skunk' },
+      { id: 'sour-diesel', name: 'Sour Diesel' },
+      { id: 'sour-patch', name: 'Sour Patch' },
+      { id: 'strawberry-cough', name: 'Strawberry Cough' },
+      { id: 'strawberry-daiquiri', name: 'Strawberry Daiquiri' },
+      { id: 'super-boof', name: 'Super Boof' },
+      { id: 'super-silver-haze', name: 'Super Silver Haze' },
+      { id: 'super-skunk', name: 'Super Skunk' },
+      { id: 'tangie', name: 'Tangie' },
+      { id: 'triangle-kush', name: 'Triangle Kush' },
+      { id: 'triple-chocolate-chip', name: 'Triple Chocolate Chip' },
+      { id: 'wedding-cake', name: 'Wedding Cake' },
+    ],
+  },
 };
 
 export const vapeCollections = ['classic', 'inspired', 'limited-edition'] as const;
